@@ -17,7 +17,6 @@
 #define MS_PER_SEC 1000LL
 #define NS_PER_MS 1000000LL
 
-/* Displays a string on stdout */
 static void write_msg(const char *msg){
     size_t len=strnlen(msg, MAX_LEN);
     if (write(STDOUT_FILENO, msg, len)==-1){
@@ -26,13 +25,11 @@ static void write_msg(const char *msg){
     }
 }
 
-/* Computes elapsed time in milliseconds between two monotonic timestamps */
 static long long elapsed_ms(struct timespec start, struct timespec end){
     return (long long)(end.tv_sec-start.tv_sec)*MS_PER_SEC+
            (long long)(end.tv_nsec-start.tv_nsec)/NS_PER_MS;
 }
 
-/* Main shell loop: reads commands, tracks exit status/signal and execution time */
 int main(void){
     char cmd[MAX_LEN];
     char prompt[MAX_LEN];
@@ -92,3 +89,4 @@ int main(void){
     }
     return EXIT_SUCCESS;
 }
+

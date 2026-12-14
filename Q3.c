@@ -7,14 +7,14 @@
 
 #define MAX_LEN 256
 #define WELCOME_MSG "Bienvenue dans le Shell ENSEA! \nPour quitter, tapez 'exit'.\n"
-#define PROMPT "enseash % "
+#define BYE_MSG "Bye bye...\n"
+#define PROMPT "enseash %"
 #define EXIT_CMD "exit"
 #define EXIT_CMD_LEN 4
 
 
 static void write_msg(const char *msg){
     size_t len=strnlen(msg, MAX_LEN);
-
     if (write(STDOUT_FILENO, msg, len)==-1){
         perror("write");
         exit(EXIT_FAILURE);
@@ -31,11 +31,11 @@ int main(void){
 
     while (1){
         write_msg(PROMPT);
-
         nb_read=read(STDIN_FILENO, cmd, MAX_LEN-1);
         /* 'exit' command */
         if (nb_read<=0){
-            break;
+            write_msg(BYE_MSG);
+            return EXIT_SUCCESS;
         }
 
         cmd[nb_read-1]='\0';
@@ -43,7 +43,8 @@ int main(void){
             continue;
         }
         if (strncmp(cmd, EXIT_CMD, EXIT_CMD_LEN)==0 && cmd[EXIT_CMD_LEN]=='\0'){
-            break;
+            write_msg(BYE_MSG);
+            return EXIT_SUCCESS;
         }
         pid=fork();
         if (pid==-1){
